@@ -2,18 +2,18 @@ class Solution {
     public int subarraySum(int[] nums, int k) {
         HashMap<Integer, Integer> map = new HashMap<>();
 
-        map.put(0, 1);
+        map.put(0, 1); //initially we have a sum of 0 occuring once ie we have a sum of 0 one time by not selecting any element
 
-        int sum = 0, count = 0;
+        int currentSum = 0, totalCount = 0;
 
         for (int num : nums) {
-            sum += num;
+            currentSum += num;
 
-            if (map.containsKey(sum - k)) {
-                count += map.get(sum - k);
+            if (map.containsKey(currentSum - k)) {
+                totalCount += map.get(currentSum - k);
             }
-            map.put(sum, map.getOrDefault(sum, 0) + 1);
+            map.put(currentSum, map.getOrDefault(currentSum, 0) + 1);
         }
-        return count;
+        return totalCount;
     }
 }
