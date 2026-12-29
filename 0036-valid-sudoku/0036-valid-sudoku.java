@@ -7,7 +7,9 @@ class Solution {
                 char num = board[i][j];
 
                 //if we cant add the number to the hashset, it seems it is a duplicate
-                if (num != '.') { 
+                if (num != '.') 
+                //add the value to the hashset only if its a number, if the cell is empty, move to the next value
+                { 
                     if (!seen.add(num + " at row " + i) ||
                         !seen.add(num + " at col " + j) ||
                         !seen.add(num + " at box " + i / 3 + "-" + j / 3)) {
