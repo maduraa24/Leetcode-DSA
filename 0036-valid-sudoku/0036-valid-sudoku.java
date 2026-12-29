@@ -6,7 +6,8 @@ class Solution {
             for (int j = 0; j < 9; j++) {
                 char num = board[i][j];
 
-                if (num != '.') {
+                //if we cant add the number to the hashset, it seems it is a duplicate
+                if (num != '.') { 
                     if (!seen.add(num + " at row " + i) ||
                         !seen.add(num + " at col " + j) ||
                         !seen.add(num + " at box " + i / 3 + "-" + j / 3)) {
