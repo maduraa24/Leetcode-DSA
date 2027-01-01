@@ -30,9 +30,13 @@ class Solution {
         // Compare the current numbers and copy the smaller one.
         while (i < left.length && j < right.length) {
             if (left[i] < right[j]) {
-                nums[k++] = left[i++];
+                nums[k] = left[i];
+                k++;
+                i++;
             } else {
-                nums[k++] = right[j++];
+                nums[k] = right[j];
+                k++;
+                j++;
             }
         }
 
