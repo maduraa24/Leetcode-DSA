@@ -1,7 +1,8 @@
 class Solution {
     public int[] sortArray(int[] nums) {
         // An array with 0 or 1 number is already sorted.
-        if (nums.length <= 1) return nums;
+        if (nums.length <= 1)
+            return nums;
 
         // Find the middle of the array.
         int mid = nums.length / 2;
@@ -41,10 +42,12 @@ class Solution {
         }
 
         // Copy any numbers left in the left half.
-        while (i < left.length) nums[k++] = left[i++];
+        while (i < left.length)
+            nums[k++] = left[i++];
 
         // Copy any numbers left in the right half.
-        while (j < right.length) nums[k++] = right[j++];
+        while (j < right.length)
+            nums[k++] = right[j++];
 
         // Return the sorted array.
         return nums;
